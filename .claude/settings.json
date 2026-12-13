@@ -1,0 +1,12 @@
+{
+    "permissions": {
+        "deny": [
+        "Read(./.env)",
+        "Read(./.env.*)",
+        "Read(./segredos/**)",
+        "Read(./js/secrets.js)",
+        "Edit(./js/secrets.js)",
+        "Bash(*secrets.js*)"
+        ]
+    }
+}

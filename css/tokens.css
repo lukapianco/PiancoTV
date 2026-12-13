@@ -1,0 +1,261 @@
+/* ==========================================================================
+   tokens.css — Design System (fonte única de verdade visual)
+   Ver .ai/02-DESIGN-SYSTEM.md. Temas via <html data-theme="dark|light">.
+   Cores sempre em hex ou rgba() com vírgulas (Chromium 56).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens neutros ao tema (marca, mídia, tipografia, espaço, raio, movimento)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Marca TV Piancó (D-100). Os papéis (--color-brand, foco, botão focado)
+     mudam por tema — ver blocos 2 e 3. Aqui só os valores fixos da paleta. */
+  --brand-green: #194B32;       /* principal */
+  --brand-green-hover: #236343;
+  --brand-lime: #D0E4AE;        /* secundária */
+  --brand-lime-hover: #E2F0CA;
+  --brand-ink: #102B1D;         /* texto sobre o verde-claro */
+  --color-accent-gold: #FAB818;
+  --color-on-gold: #12141A;
+  --color-on-color: #FFFFFF;    /* texto sobre cores sólidas (avatares, selo verde de sucesso) */
+  --color-success: #34C759;
+
+  /* Acento sobre superfícies de mídia (sempre escuras nos dois temas — D-01/D-101):
+     o verde-claro garante contraste; o verde-escuro puro nunca vira anel fino
+     ou barra sobre fundo preto. */
+  --media-accent: #D0E4AE;
+  --media-accent-hover: #E2F0CA;
+  --media-accent-ink: #102B1D;
+  --media-accent-deep: #194B32;
+  --media-accent-soft: rgba(25, 75, 50, 0.6);
+
+  /* Superfícies de mídia (D-01: iguais nos dois temas) */
+  --media-base: #0B0C10;
+  --media-ink: #0B0C10;
+  --media-text-primary: #F5F7FA;
+  --media-text-secondary: rgba(245, 247, 250, 0.78);
+  --media-chip-bg: rgba(255, 255, 255, 0.16);
+  --media-scrim: rgba(11, 12, 16, 0.6);
+  --media-track: rgba(255, 255, 255, 0.35);
+  --player-bg: #000000;
+  --player-shade-top: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 100%);
+  --player-shade-bottom: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  --player-panel-bg: rgba(20, 22, 29, 0.94);
+  --media-text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  --media-overlay-left: linear-gradient(90deg, rgba(11, 12, 16, 0.88) 0%, rgba(11, 12, 16, 0.55) 38%, rgba(11, 12, 16, 0) 70%);
+  --screensaver-shade-top: linear-gradient(180deg, rgba(11, 12, 16, 0.55) 0%, rgba(11, 12, 16, 0) 26%); /* relógio legível sobre céu claro (8E) */
+  --media-overlay-bottom: linear-gradient(0deg, rgba(11, 12, 16, 0.92) 0%, rgba(11, 12, 16, 0.4) 35%, rgba(11, 12, 16, 0) 60%);
+
+  /* Classificação indicativa (ClassInd) */
+  --rating-L: #0C9447;
+  --rating-10: #0F7DC2;
+  --rating-12: #F8C411;
+  --rating-14: #E67824;
+  --rating-16: #DB2827;
+  --rating-18: #1D1815;
+  --rating-ink-dark: #12141A;
+  --rating-ink-light: #FFFFFF;
+
+  /* Fora do palco (letterbox no desktop) */
+  --letterbox: #000000;
+
+  /* Ferramenta Design System (xadrez atrás de cores translúcidas) */
+  --ds-checker: rgba(128, 128, 128, 0.22);
+
+  /* Tipografia — 1920x1080, leitura a ~3 m. Nunca < 16px. */
+  --font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: Consolas, 'Courier New', monospace;
+  --fs-hero: 64px;
+  --fs-page: 44px;
+  --fs-section: 30px;
+  --fs-card-title: 22px;
+  --fs-body: 22px;
+  --fs-button: 22px;
+  --fs-meta: 18px;
+  --fs-badge: 16px;
+  --fs-code: 64px;    /* dígitos do código do Quick Connect (8A) */
+  --lh-hero: 1.05;
+  --lh-page: 1.15;
+  --lh-section: 1.2;
+  --lh-card-title: 1.25;
+  --lh-body: 1.4;
+  --lh-meta: 1.3;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Espaçamento (base 8) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --safe-x: 72px;
+  --safe-y: 48px;
+  --details-x: 198px; /* margem do conteúdo dos Detalhes = borda do cartão Peek (134) + 64 */
+  --row-gap-x: 24px;
+  --row-gap-y: 56px;
+
+  /* Raios */
+  --radius-sm: 8px;
+  --radius-card: 12px;
+  --radius-editorial: 20px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;
+
+  /* Dimensões de referência */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --avatar-size: 220px;
+  --poster-w: 256px;
+  --poster-h: 384px;
+  --resume-w: 240px;
+  --resume-w-focused: 534px;
+  --resume-h: 300px;
+  --editorial-w: 520px;
+  --editorial-w-focused: 780px;
+  --editorial-h: 540px;
+  --release-thumb-w: 192px;
+  --release-thumb-h: 108px;
+  --extra-w: 448px;
+  --extra-h: 252px;
+  --library-w: 384px;   /* fila "Suas Bibliotecas" (D-102) */
+  --library-h: 216px;
+  --episode-w: 384px;
+  --episode-h: 216px;
+  --cast-size: 160px;
+  --btn-h: 64px;
+  --btn-icon: 64px;
+  --hero-h: 860px;        /* Hero em foco: 1ª fila espia na base, sobre a arte (D-93) */
+  --hero-media-h: 1080px; /* arte do Hero; as filas sobem num painel próprio (D-80) */
+  --peek-w: 1652px;
+  --peek-h: 820px;
+  --sidebar-w: 440px;
+  --sidebar-items-max: 720px; /* 10 itens do menu; além disso a lista rola (8B) */
+  --login-w: 960px;      /* painel do App.LoginModal (8A) */
+  --login-w-kb: 1200px;  /* painel com o teclado grande (senha) */
+  --choice-w: 880px;     /* modal de escolha (App.ChoiceModal, 8B) */
+  --title-logo-w: 620px; /* logo oficial no lugar do título (Hero/Detalhes, 8D) */
+  --title-logo-h: 180px;
+  --kb-lg-key-w: 100px;  /* teclado grande dos modais (TV a 3 m) */
+  --kb-lg-key-h: 88px;
+  --code-digit-w: 76px;  /* casa de cada dígito do Quick Connect */
+  --code-digit-h: 104px;
+  --screensaver-logo-w: 560px; /* logo oficial na tela de descanso (8E) */
+  --screensaver-logo-h: 160px;
+
+  /* Movimento */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --dur-hero: 480ms;
+  --dur-skeleton: 1400ms; /* pulso dos skeletons (só opacity) */
+  --dur-screensaver-fade: 1600ms;   /* tela de descanso: entrada e troca de título (8E) */
+  --dur-screensaver-slide: 12000ms; /* tempo de cada título (lido pelo JS) */
+  --dur-screensaver-pan: 14000ms;   /* zoom lento da arte (slide + troca) */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+
+  /* Foco */
+  --focus-scale: 1.06;
+  --focus-scale-wide: 1.02;
+  --focus-ring-width: 3px;
+
+  /* Camadas */
+  --z-screen: 1;
+  --z-hero-content: 5;
+  --z-sidebar-pill: 20;
+  --z-dim: 30;
+  --z-sidebar: 40;
+  --z-peek: 50;
+  --z-player: 60;
+  --z-toast: 70;
+  --z-splash: 80;
+  --z-screensaver: 90;
+}
+
+/* --------------------------------------------------------------------------
+   2. Dark Mode — html[data-theme="dark"] (0,1,1) vence o :root do tema claro
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  --bg-app: #0B0C10;
+  --bg-surface: #14161D;
+  --bg-elevated: #1D202A;
+  --bg-glass: rgba(20, 22, 29, 0.92);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --text-primary: #F5F7FA;
+  --text-secondary: #A6ACB8;
+  --text-muted: #6E7482;
+  --btn-primary-bg: #F5F7FA;
+  --btn-primary-text: #0B0C10;
+
+  /* Marca no escuro: o verde-claro assume o protagonismo (contraste sobre #0B0C10) */
+  --color-brand: #D0E4AE;
+  --color-brand-hover: #E2F0CA;
+  --color-brand-secondary: #194B32;
+  --color-brand-soft: rgba(25, 75, 50, 0.55);
+  --color-focus-ring: #D0E4AE;
+  --color-on-brand: #102B1D;
+  --btn-focused-bg: #D0E4AE;
+  --btn-focused-text: #102B1D;
+
+  /* Derivados */
+  --bg-dim: rgba(0, 0, 0, 0.62);
+  --bg-placeholder: #1D202A;
+  --skeleton-bg: #2A2F3C;  /* bloco de carregamento (skeleton) */
+  --bg-elevated-clear: rgba(29, 32, 42, 0); /* --bg-elevated transparente (fim de gradiente) */
+  --progress-track: rgba(255, 255, 255, 0.22);
+  --shadow-focus: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --shadow-focus-soft: 0 10px 24px rgba(0, 0, 0, 0.4);
+  --shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --screen-glow: radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 62%);
+  --hero-fade: linear-gradient(0deg, var(--bg-app) 0%, rgba(11, 12, 16, 0) 100%);
+  --home-panel: var(--bg-app);   /* painel das filas: opaco, a arte acaba sob ele (D-93) */
+  --home-panel-edge: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   3. Light Mode (PADRÃO) — também aplicado em :root sem atributo
+   -------------------------------------------------------------------------- */
+:root,
+html[data-theme="light"] {
+  --bg-app: #ECEEF2;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E2E5EC;
+  --bg-glass: rgba(255, 255, 255, 0.98); /* quase opaco: o texto branco do Hero não vaza atrás do menu */
+  --border-subtle: rgba(15, 18, 25, 0.12);
+  --text-primary: #12141A;
+  --text-secondary: #4E5463;
+  --text-muted: #7A8191;
+  --btn-primary-bg: #12141A;
+  --btn-primary-text: #FFFFFF;
+
+  /* Marca no claro: verde-escuro principal, verde-claro como apoio */
+  --color-brand: #194B32;
+  --color-brand-hover: #236343;
+  --color-brand-secondary: #D0E4AE;
+  --color-brand-soft: rgba(208, 228, 174, 0.45);
+  --color-focus-ring: #194B32;
+  --color-on-brand: #FFFFFF;
+  --btn-focused-bg: #194B32;
+  --btn-focused-text: #FFFFFF;
+
+  /* Derivados */
+  --bg-dim: rgba(10, 12, 16, 0.45);
+  --bg-placeholder: #D5D9E1;
+  --skeleton-bg: #DADEE6;
+  --bg-elevated-clear: rgba(226, 229, 236, 0);
+  --progress-track: rgba(15, 18, 25, 0.18);
+  --shadow-focus: 0 18px 40px rgba(15, 18, 25, 0.28);
+  --shadow-focus-soft: 0 8px 20px rgba(15, 18, 25, 0.12);
+  --shadow-panel: 0 24px 60px rgba(15, 18, 25, 0.2);
+  --screen-glow: radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 62%);
+  --hero-fade: linear-gradient(0deg, var(--bg-app) 0%, rgba(236, 238, 242, 0) 100%);
+  --home-panel: var(--bg-app);
+  --home-panel-edge: rgba(255, 255, 255, 0.5);
+}

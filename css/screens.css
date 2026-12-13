@@ -1,0 +1,2333 @@
+/* ==========================================================================
+   screens.css — Layout específico de cada tela
+   Somente tokens. Medidas em px do palco 1920x1080.
+   ========================================================================== */
+
+/* ==========================================================================
+   Perfis — "Quem está assistindo?"
+   ========================================================================== */
+.profiles {
+  background-image: var(--screen-glow);
+}
+
+.profiles__inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo discreta no canto superior esquerdo (safe area) */
+.profiles__brand {
+  position: absolute;
+  top: var(--safe-y);
+  left: var(--safe-x);
+  z-index: 1;
+}
+
+.profiles__title {
+  margin-bottom: 80px;
+  font-size: var(--fs-page);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-page);
+}
+
+.profiles__row {
+  display: flex;
+  min-height: 300px; /* reserva espaço enquanto os perfis carregam */
+}
+
+.profiles__row > * {
+  margin-right: var(--space-7);
+}
+
+.profiles__row > *:last-child {
+  margin-right: 0;
+}
+
+/* ==========================================================================
+   Telas "em construção" (placeholder) e cabeçalho provisório
+   ========================================================================== */
+.wip-screen {
+  background-image: var(--screen-glow);
+}
+
+.wip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.wip__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  margin-bottom: var(--space-6);
+  border-radius: 50%;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.wip__eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-meta);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.wip__title {
+  font-size: var(--fs-page);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-page);
+}
+
+.wip__subtitle {
+  max-width: 960px;
+  margin: var(--space-3) 0 40px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Home — Hero + filas (conteúdo rolado por App.Scroller)
+   ========================================================================== */
+.home__content {
+  padding-bottom: 200px;
+}
+
+/* Painel das filas (D-80, referência Apple TV): começa na base do Hero, levemente
+   translúcido sobre a arte; ao focar a 1ª fila ele sobe e o Hero fica compacto acima */
+.home__rows {
+  position: relative;
+  padding-top: 36px;
+}
+
+/* D-93: com o Hero em foco a 1ª fila espia SOBRE a arte (sem painel, texto
+   claro, como no Apple TV); o painel aparece (opacity) quando a Home rola */
+.home__rows::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--home-panel);
+  box-shadow: inset 0 1px 0 var(--home-panel-edge);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.home.has-panel .home__rows::before {
+  opacity: 1;
+}
+
+/* Título claro só sobre o Hero; sem Hero (Minha Lista, Listas) segue o tema */
+.home:not(.has-panel):not(.is-catalog-only) .home__rows > .row:first-child .row__title {
+  color: var(--media-text-primary);
+}
+
+/* Sem Hero (Minha Lista): filas começam abaixo da pílula do menu */
+.home.is-catalog-only .home__rows {
+  margin-top: 0;
+  padding-top: 140px;
+}
+
+.home.is-catalog-only .home__rows::before {
+  display: none;
+}
+
+.home__empty {
+  padding: 380px var(--safe-x) 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.home.is-catalog-only .home__empty {
+  padding-top: 240px;
+}
+
+/* Skeleton da Home (carregando): Hero + uma fila de pôsteres */
+.home-skel-hero {
+  position: relative;
+  height: var(--hero-h);
+  background: var(--bg-placeholder);
+}
+
+/* Sobre o fundo do Hero as peças são "recortes" na cor do app */
+.home-skel-hero .skeleton {
+  background: var(--bg-app);
+}
+
+.home-skel-hero__body {
+  position: absolute;
+  left: var(--safe-x);
+  bottom: 120px;
+}
+
+.home-skel-hero__title {
+  width: 560px;
+  height: 128px;
+  margin-bottom: var(--space-5);
+}
+
+.home-skel-hero__meta {
+  width: 380px;
+  margin-bottom: var(--space-6);
+}
+
+.home-skel-hero__btn {
+  width: 220px;
+  height: var(--btn-h);
+  border-radius: var(--radius-pill);
+}
+
+.home-skel-row {
+  padding: 0 var(--safe-x);
+}
+
+.home-skel-row__title {
+  width: 280px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   Novos Lançamentos
+   ========================================================================== */
+.releases__content {
+  padding: 140px var(--safe-x) 200px;
+}
+
+.releases__loading {
+  padding-top: 240px;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.releases__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-7);
+}
+
+.releases__title {
+  font-size: var(--fs-page);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-page);
+}
+
+.releases__legend > * {
+  margin-left: 10px;
+}
+
+.releases__section {
+  margin-bottom: var(--space-7);
+}
+
+.releases__section-title {
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-section);
+}
+
+.releases__date {
+  margin-left: var(--space-4);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+
+.releases__section-sub {
+  margin: var(--space-1) 0 20px;
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+}
+
+/* 2 colunas com flex-wrap (sem grid/gap): 876 + 24 + 876 = 1776 */
+.releases__grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.releases__grid > * {
+  margin-bottom: var(--space-4);
+}
+
+.releases__grid > *:nth-child(odd) {
+  margin-right: var(--row-gap-x);
+}
+
+/* Skeleton do carregamento (mesmas medidas do cartão de lançamento) */
+.releases__skel-title {
+  margin-bottom: var(--space-7);
+}
+
+.releases__skel-section {
+  width: 300px;
+  margin-bottom: var(--space-6);
+}
+
+.releases__skel-card {
+  width: 876px;
+  height: 132px;
+}
+
+/* ==========================================================================
+   Ajustes
+   ========================================================================== */
+.settings {
+  background-image: var(--screen-glow);
+}
+
+.settings__main {
+  position: absolute;
+  top: 140px;
+  left: var(--safe-x);
+  width: 960px;
+}
+
+.settings__title {
+  margin-bottom: var(--space-7);
+  font-size: var(--fs-page);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-page);
+}
+
+.settings__aside {
+  position: absolute;
+  top: 292px;
+  right: var(--safe-x);
+  width: 680px;
+  padding: var(--space-7);
+  border-radius: var(--radius-panel);
+  background: var(--bg-surface);
+}
+
+.settings__aside-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  margin-bottom: var(--space-5);
+  border-radius: 50%;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.settings__aside-logo {
+  margin-bottom: var(--space-6);
+}
+
+.settings__aside-title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+}
+
+.settings__aside-desc {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Servidor Jellyfin (formulário) e erro em Perfis
+   ========================================================================== */
+.field__input {
+  width: 520px;
+  height: 56px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-meta);
+  text-align: right;
+  outline: none;
+}
+
+.field__input::-webkit-input-placeholder {
+  color: var(--text-muted);
+}
+
+/* Editando: o campo ganha fundo próprio para o texto digitado ficar legível */
+.field.is-editing .field__input {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.server__actions {
+  margin-top: var(--space-5);
+}
+
+.server__status.is-ok .settings__aside-icon {
+  background: var(--color-brand-soft);
+  color: var(--color-success);
+}
+
+.server__status.is-error .settings__aside-icon {
+  background: var(--color-brand-soft);
+  color: var(--rating-16);
+}
+
+.profiles__row--error {
+  justify-content: center;
+}
+
+.profiles__error {
+  text-align: center;
+}
+
+.profiles__error-text {
+  max-width: 960px;
+  margin: 0 auto var(--space-6);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+.profiles__error .btn-row {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Player (sempre escuro)
+   ========================================================================== */
+.player {
+  background: var(--player-bg);
+  color: var(--media-text-primary);
+}
+
+/* AVPlay desenha o vídeo ATRÁS da página: tudo acima precisa ser transparente */
+html.is-avplay body,
+html.is-avplay #app-viewport,
+html.is-avplay .player {
+  background: transparent;
+}
+
+.player__stage,
+.player__poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.player__video {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+  background: var(--player-bg);
+  object-fit: contain;
+}
+
+.player__avplay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* Arte do título enquanto carrega (e na simulação) */
+.player__poster {
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.player.has-video:not(.is-simulated) .player__poster {
+  opacity: 0;
+}
+
+.player__sim-label {
+  position: absolute;
+  top: var(--safe-y);
+  right: var(--safe-x);
+  display: none;
+}
+
+.player.is-simulated .player__sim-label {
+  display: inline-flex;
+}
+
+.player__spinner {
+  position: absolute;
+  top: 504px;
+  left: 924px;
+  width: 72px;
+  height: 72px;
+  border: 6px solid var(--media-track);
+  border-top-color: var(--color-brand);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  -webkit-animation: player-spin 900ms linear infinite;
+  animation: player-spin 900ms linear infinite;
+}
+
+.player.is-loading .player__spinner {
+  opacity: 1;
+}
+
+@-webkit-keyframes player-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes player-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Retorno visual de ▶/❚❚ e de busca (+0:30) */
+.player__flash {
+  position: absolute;
+  top: 470px;
+  left: 890px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--media-scrim);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player__seekhint {
+  position: absolute;
+  top: 500px;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--media-scrim);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player__seekhint.is-left {
+  left: 360px;
+}
+
+.player__seekhint.is-right {
+  right: 360px;
+}
+
+.player__flash.is-flashing,
+.player__seekhint.is-flashing {
+  -webkit-animation: player-flash 700ms var(--ease-out);
+  animation: player-flash 700ms var(--ease-out);
+}
+
+@-webkit-keyframes player-flash {
+  0% { opacity: 0; transform: scale(0.85); }
+  20% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+@keyframes player-flash {
+  0% { opacity: 0; transform: scale(0.85); }
+  20% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+
+/* Controles (somem após 4s reproduzindo) */
+.player__chrome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.player__chrome.is-visible {
+  opacity: 1;
+}
+
+.player__shade-top,
+.player__shade-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.player__shade-top {
+  top: 0;
+  height: 280px;
+  background: var(--player-shade-top);
+}
+
+.player__shade-bottom {
+  bottom: 0;
+  height: 440px;
+  background: var(--player-shade-bottom);
+}
+
+.player__top {
+  position: absolute;
+  top: 56px;
+  left: var(--safe-x);
+  right: var(--safe-x);
+}
+
+.player__title {
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-section);
+}
+
+.player__subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--fs-meta);
+  color: var(--media-text-secondary);
+}
+
+.player__bottom {
+  position: absolute;
+  left: var(--safe-x);
+  right: var(--safe-x);
+  bottom: 56px;
+}
+
+.player__controls {
+  position: relative; /* referência do botão "Áudio e legendas" à direita */
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+.player__tracks-btn {
+  position: absolute;
+  right: 0;
+}
+
+/* Barra do tempo: preenchimento por scaleX, marcador por translate3d */
+.player__scrub {
+  position: relative;
+  height: 40px;
+  padding-top: 16px;
+}
+
+.player__scrub.focusable::after {
+  display: none;
+}
+
+.player__scrub.focusable.is-focused {
+  transform: translate3d(0, 0, 0);
+}
+
+.player__track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--media-track);
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.player__scrub.is-focused .player__track {
+  transform: scaleY(1.5);
+}
+
+.player__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-brand);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.player__knob {
+  position: absolute;
+  top: 8px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--media-text-primary);
+  box-shadow: 0 0 0 4px var(--color-brand);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.player__scrub.is-focused .player__knob {
+  opacity: 1;
+}
+
+.player__times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--media-text-secondary);
+}
+
+/* Painel "Áudio e legendas" */
+.player__panel {
+  position: absolute;
+  right: var(--safe-x);
+  bottom: 200px;
+  width: 1180px;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--player-panel-bg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              visibility 0s linear var(--dur-base);
+}
+
+.player__panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0s;
+}
+
+.player__panel-title {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+}
+
+.player__panel-cols {
+  display: flex;
+}
+
+.player__panel-col {
+  width: 33.33%;
+  padding-right: var(--space-5);
+}
+
+.player__panel-sub {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--media-text-secondary);
+}
+
+.player__option {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  margin-bottom: var(--space-2);
+  padding: 0 var(--space-5) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-semibold);
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+.player__option.focusable::after {
+  display: none;
+}
+
+.player__option.focusable.is-focused {
+  transform: translate3d(0, 0, 0);
+  background: var(--media-text-primary);
+  color: var(--media-ink);
+}
+
+.player__option-check {
+  display: flex;
+  width: 36px;
+  color: var(--color-brand);
+}
+
+/* "A seguir" */
+.player__upnext {
+  position: absolute;
+  right: var(--safe-x);
+  bottom: 220px;
+  display: flex;
+  align-items: center;
+  width: 900px;
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--player-panel-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out),
+              visibility 0s linear var(--dur-base);
+}
+
+.player__upnext.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.player__upnext-thumb {
+  flex-shrink: 0;
+  width: 288px;
+  height: 162px;
+  margin-right: var(--space-5);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--media-chip-bg);
+}
+
+.player__upnext-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.player__upnext-label {
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--color-brand);
+}
+
+.player__upnext-title {
+  margin: var(--space-1) 0 var(--space-4);
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-bold);
+}
+
+/* Sessão encerrada após 15 min pausado (D-151): cartão no centro, sobre a arte do título */
+.player__sleep {
+  position: absolute;
+  top: 300px;
+  left: 50%;
+  display: flex;
+  align-items: flex-start;
+  width: 960px;
+  margin-left: -480px;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--player-panel-bg);
+  color: var(--media-text-primary);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out),
+              visibility 0s linear var(--dur-base);
+}
+
+.player__sleep.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.player__sleep-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  margin-right: var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--media-accent-soft);
+  color: var(--media-accent);
+}
+
+.player__sleep-title {
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-section);
+}
+
+.player__sleep-text {
+  margin: var(--space-3) 0 var(--space-5);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--media-text-secondary);
+}
+
+.player__sleep-hint {
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+}
+
+.player__sleep-hint > * {
+  margin-right: var(--space-3);
+}
+
+.player__sleep-key {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--media-chip-bg);
+  font-weight: var(--fw-bold);
+}
+
+.player__sleep-hint > .player__sleep-key + span {
+  margin-right: var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
+   Player avançado (8C)
+   -------------------------------------------------------------------------- */
+
+/* "Cenas" à esquerda, espelhando "Áudio e legendas" */
+.player__scenes-btn {
+  position: absolute;
+  left: 0;
+}
+
+/* Painel com a coluna "Versão" (Áudio · Legendas · Qualidade · Versão) */
+.player__panel.has-versions {
+  width: 1560px;
+}
+
+.player__panel.has-versions .player__panel-col {
+  width: 25%;
+}
+
+.player__option .ellipsis {
+  min-width: 0;
+  flex: 1;
+}
+
+/* Marcas de capítulo na barra (translate3d calculado em JS) */
+.player__chapter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  margin-left: -2px;
+  background: var(--media-ink);
+  opacity: 0.7;
+}
+
+.player__chapter-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--space-5);
+  text-align: center;
+  color: var(--media-text-primary);
+}
+
+/* Prévia ao buscar: miniatura (trickplay/capítulo) acima da barra */
+.player__preview {
+  position: absolute;
+  left: 0;
+  bottom: 120px;
+  width: 320px;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.player__preview.is-visible {
+  opacity: 1;
+}
+
+.player__preview-frame {
+  position: relative;
+  width: 320px;
+  height: 180px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--media-chip-bg);
+  box-shadow: 0 0 0 3px var(--media-text-primary), var(--shadow-panel);
+}
+
+.player__preview-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform: translate3d(0, 0, 0);
+}
+
+.player__preview-time {
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  color: var(--media-text-primary);
+}
+
+/* Botão "Pular abertura/créditos": visível mesmo com os controles ocultos */
+.player__skip {
+  position: absolute;
+  right: var(--safe-x);
+  bottom: 248px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              visibility 0s linear var(--dur-base);
+}
+
+.player__skip.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0s;
+}
+
+/* Gaveta "Cenas": ocupa o lugar da barra e dos botões */
+.player__bottom {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.player.is-scenes .player__bottom {
+  opacity: 0;
+}
+
+.player__scenes {
+  position: absolute;
+  left: var(--safe-x);
+  right: var(--safe-x);
+  bottom: 56px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity var(--dur-base) var(--ease-out),
+              transform var(--dur-base) var(--ease-out),
+              visibility 0s linear var(--dur-base);
+}
+
+.player__scenes.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0s;
+}
+
+.player__scenes-viewport {
+  height: 300px;
+  padding-top: var(--space-3);
+  overflow: hidden;
+}
+
+.player__scenes-row {
+  display: flex;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.scene-card {
+  flex-shrink: 0;
+  width: 320px;
+  margin-right: var(--space-5);
+  border-radius: var(--radius-card);
+}
+
+.scene-card.focusable.is-focused {
+  transform: translate3d(0, 0, 0) scale(var(--focus-scale-wide));
+}
+
+.scene-card__img {
+  position: relative;
+  height: 180px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--media-chip-bg);
+}
+
+.scene-card.focusable::after {
+  bottom: auto;
+  height: 186px;
+}
+
+.scene-card__name {
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  color: var(--media-text-primary);
+}
+
+.scene-card__time {
+  font-size: var(--fs-meta);
+  color: var(--media-text-secondary);
+}
+
+/* ==========================================================================
+   Explorar (8D) — grade de pôsteres com Ordem · Gênero · Mostrar
+   ========================================================================== */
+.browse__content {
+  padding: 120px var(--safe-x) 200px;
+}
+
+.browse__eyebrow {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.browse__title {
+  font-size: var(--fs-page);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-page);
+}
+
+.browse__count {
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+}
+
+.browse__bar {
+  margin: var(--space-6) 0 var(--space-7);
+}
+
+.browse__grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 1776px;
+}
+
+.browse__grid .card,
+.browse__grid .skeleton--poster {
+  margin: 0 var(--row-gap-x) var(--space-6) 0;
+}
+
+.browse__empty {
+  padding-top: var(--space-7);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Design System (ferramenta de desenvolvimento)
+   Coluna de conteúdo: 1288px (72 → 1360). Inspetor fixo à direita.
+   ========================================================================== */
+.ds-content {
+  padding: 140px 0 180px var(--safe-x);
+}
+
+.ds-content > * {
+  width: 1288px;
+}
+
+.ds-header {
+  margin-bottom: 56px;
+}
+
+.ds-title {
+  font-size: var(--fs-page);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-page);
+}
+
+.ds-subtitle {
+  margin-top: var(--space-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+.ds-section {
+  margin-bottom: 72px;
+}
+
+.ds-section__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-section);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-section);
+}
+
+.ds-section__desc {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--text-muted);
+}
+
+.ds-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ds-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ds-row > * {
+  margin-right: var(--space-5);
+}
+
+.ds-row > *:last-child {
+  margin-right: 0;
+}
+
+.ds-gap-top {
+  margin-top: var(--space-6);
+}
+
+/* Marca · logo TV Piancó (amostras do mesmo tamanho, centradas) */
+.ds-logo-row {
+  align-items: stretch;
+}
+
+.ds-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  height: 240px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-editorial);
+  background: var(--bg-surface);
+}
+
+.ds-loading {
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+
+/* Itens largos escalam menos para não invadir o inspetor */
+.ds-type.focusable.is-focused,
+.ds-motion.focusable.is-focused,
+.ds-specimen.focusable.is-focused,
+.ds-media-frame.focusable.is-focused,
+.ds-rest.focusable.is-focused {
+  transform: translate3d(0, 0, 0) scale(var(--focus-scale-wide));
+}
+
+/* --- Amostras de cor --- */
+.ds-swatch {
+  width: 190px;
+  margin: 0 var(--space-5) var(--space-5) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.ds-swatch__chip {
+  height: 96px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-image:
+    linear-gradient(45deg, var(--ds-checker) 25%, transparent 25%, transparent 75%, var(--ds-checker) 75%),
+    linear-gradient(45deg, var(--ds-checker) 25%, transparent 25%, transparent 75%, var(--ds-checker) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.ds-swatch__color {
+  height: 100%;
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.ds-swatch__name {
+  margin-top: 10px;
+  font-size: var(--fs-badge);
+  font-weight: var(--fw-bold);
+}
+
+.ds-swatch__value {
+  font-size: var(--fs-badge);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* --- Tipografia --- */
+.ds-type {
+  margin-bottom: var(--space-4);
+  padding: 20px var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.ds-type__meta {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-badge);
+  font-weight: var(--fw-semibold);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* --- Espaçamento e raios --- */
+.ds-space {
+  width: 400px;
+  margin: 0 var(--space-5) var(--space-5) 0;
+  padding: var(--space-4) 20px;
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.ds-space__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-badge);
+  font-weight: var(--fw-semibold);
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.ds-space__bar {
+  height: 16px;
+  min-width: 2px;
+  margin-top: var(--space-3);
+  border-radius: 4px;
+  background: var(--color-brand);
+}
+
+.ds-radius {
+  width: 200px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+.ds-radius__box {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 14px;
+  border: 2px solid var(--color-brand);
+  background: var(--color-brand-soft);
+}
+
+.ds-radius__name,
+.ds-radius__value {
+  font-size: var(--fs-badge);
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+/* --- Faixa escura (componentes sobre mídia) --- */
+/* Espécime do skeleton (8D) */
+.ds-skeleton {
+  display: inline-block;
+  padding: var(--space-6);
+  border-radius: var(--radius-editorial);
+  background: var(--bg-surface);
+}
+
+.ds-skeleton__line {
+  width: 300px;
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.ds-strip {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--radius-editorial);
+  background: var(--media-base);
+}
+
+.ds-strip--tight {
+  padding: var(--space-4) 20px;
+}
+
+/* --- Specimen (bloco focável único) --- */
+.ds-specimen {
+  padding: 28px;
+  border-radius: var(--radius-editorial);
+  background: var(--bg-surface);
+}
+
+.ds-specimen__row {
+  margin-bottom: 20px;
+}
+
+.ds-specimen__row:last-child {
+  margin-bottom: 0;
+}
+
+.ds-progress-list {
+  display: flex;
+}
+
+.ds-progress {
+  display: flex;
+  align-items: center;
+  width: 380px;
+  margin-right: var(--space-6);
+  font-size: var(--fs-badge);
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.ds-progress .progress {
+  flex: 1;
+  margin-right: var(--space-3);
+}
+
+/* --- Ícones --- */
+.ds-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 120px;
+  margin: 0 18px 18px 0;
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.ds-icon__name {
+  max-width: 124px;
+  margin-top: 10px;
+  font-size: var(--fs-badge);
+  color: var(--text-secondary);
+}
+
+/* --- Hero em miniatura (1920x810 × 0.6708 = 1288x543) --- */
+.ds-hero-frame {
+  position: relative;
+  width: 1288px;
+  height: 543px;
+  overflow: hidden;
+  border-radius: var(--radius-editorial);
+  background: var(--media-base);
+}
+
+.ds-hero-scale {
+  width: 1920px;
+  transform: scale(0.6708);
+  transform-origin: 0 0;
+}
+
+/* --- Player (amostra estática; trilho de 1224px = 1288 - 2 × 32 de padding) --- */
+.ds-player {
+  color: var(--media-text-primary);
+}
+
+.player__scrub.is-demo .player__knob {
+  opacity: 1;
+}
+
+/* --- Lançamentos e Ajustes --- */
+.ds-stack > * {
+  margin-bottom: var(--space-4);
+}
+
+.ds-settings {
+  width: 960px;
+}
+
+/* --- DetailsView em miniatura (1920x1120 × 0.6708 = 1288x751) --- */
+.ds-peek-frame {
+  width: 1288px;
+  height: 751px;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--media-base);
+}
+
+.ds-peek-frame.focusable.is-focused {
+  transform: translate3d(0, 0, 0) scale(var(--focus-scale-wide));
+}
+
+.ds-peek-scale {
+  position: relative;
+  width: 1920px;
+  height: 1120px;
+  transform: scale(0.6708);
+  transform-origin: 0 0;
+}
+
+/* --- Menu lateral (demonstração estática) --- */
+.ds-menu-demo-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sidebar__pill.ds-static {
+  position: relative;
+  top: auto;
+  left: auto;
+  margin-right: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+}
+
+.ds-menu-demo {
+  width: var(--sidebar-w);
+  padding: var(--space-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--bg-glass);
+  box-shadow: var(--shadow-panel);
+}
+
+/* --- Superfície de mídia --- */
+.ds-media-frame {
+  width: 960px;
+  height: 540px;
+  border-radius: var(--radius-editorial);
+}
+
+.ds-media-frame .media {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ds-media__content {
+  position: absolute;
+  left: var(--space-7);
+  right: var(--space-7);
+  bottom: 40px;
+}
+
+.ds-media__content > * {
+  margin-bottom: var(--space-3);
+}
+
+.ds-media__content > *:last-child {
+  margin-bottom: 0;
+  margin-top: var(--space-5);
+}
+
+.ds-media__title {
+  font-size: 52px;
+  font-weight: var(--fw-black);
+  line-height: var(--lh-hero);
+  text-transform: uppercase;
+}
+
+.ds-media__meta {
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--media-text-secondary);
+}
+
+.ds-media__meta > * {
+  margin-right: 10px;
+}
+
+.ds-media__overview {
+  max-width: 620px;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+  color: var(--media-text-secondary);
+}
+
+/* --- Movimento --- */
+.ds-motion {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  padding: 22px var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.ds-motion__label {
+  display: flex;
+  justify-content: space-between;
+  width: 320px;
+  margin-right: 40px;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.ds-motion__track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--progress-track);
+}
+
+.ds-motion__dot {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  transform: translate3d(0, 0, 0);
+  transition-property: transform;
+  transition-timing-function: var(--ease-out);
+}
+
+.ds-motion.is-focused .ds-motion__dot {
+  transform: translate3d(856px, 0, 0);
+}
+
+/* --- Inspetor fixo --- */
+.ds-inspector {
+  position: absolute;
+  top: var(--safe-y);
+  right: var(--safe-x);
+  width: 440px;
+  padding: 28px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--bg-glass);
+  box-shadow: var(--shadow-panel);
+  z-index: 10;
+}
+
+.ds-inspector__eyebrow {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-badge);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.ds-inspector__chip {
+  height: 88px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.ds-inspector__title {
+  font-size: 26px;
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  word-wrap: break-word;
+}
+
+.ds-inspector__value {
+  margin-top: var(--space-2);
+  font-size: var(--fs-badge);
+  font-family: var(--font-mono);
+  line-height: 1.4;
+  color: var(--color-brand);
+  word-wrap: break-word;
+}
+
+.ds-inspector__desc {
+  margin-top: var(--space-3);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+.ds-inspector__sep {
+  height: 1px;
+  margin: 20px 0 var(--space-4);
+  background: var(--border-subtle);
+}
+
+.ds-inspector__row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-badge);
+  color: var(--text-muted);
+}
+
+.ds-inspector__row b {
+  max-width: 260px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+}
+
+/* ==========================================================================
+   Pessoa (ator/diretor) — App.PersonScreen (§10.3). Segue o tema.
+   ========================================================================== */
+.person-screen {
+  background: var(--bg-app);
+}
+
+.person__content {
+  padding: 120px 0 200px;
+}
+
+.person__top {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 56px;
+  padding: 0 var(--safe-x);
+}
+
+.person__photo {
+  position: relative;
+  flex-shrink: 0;
+  width: 280px;
+  height: 280px;
+  margin-right: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.person__photo .card__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.person__initials {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  line-height: 280px;
+  font-size: var(--fs-page);
+  font-weight: var(--fw-black);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.person__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.person__name {
+  font-size: var(--fs-page);
+  font-weight: var(--fw-black);
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.person__role {
+  margin-top: var(--space-2);
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-semibold);
+  color: var(--color-brand);
+}
+
+.person__role:empty {
+  display: none;
+}
+
+.person__facts {
+  margin-top: var(--space-3);
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+}
+
+.person__facts > span {
+  margin-right: var(--space-5);
+}
+
+.person__bio {
+  margin-top: var(--space-5);
+  max-width: 1240px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.person__bio.focusable.is-focused {
+  transform: translate3d(0, 0, 0) scale(var(--focus-scale-wide));
+}
+
+/* Caixa larga e clara: sombra de foco mais leve que a dos cards */
+.person__bio.focusable::after {
+  box-shadow: var(--shadow-focus-soft);
+}
+
+/* Prévia já cortada em JS (Utils.truncateText) — sem line-clamp, que somaria
+   o "…" do navegador ao do texto. max-height só como rede de segurança. */
+/* Skeleton da biografia e da fila (carregando) */
+.person__skel-line {
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.person__skel-line--short {
+  width: 60%;
+}
+
+.person__skel-rows {
+  padding-left: var(--safe-x);
+}
+
+.person__skel-title {
+  width: 260px;
+  margin-bottom: 20px;
+}
+
+.person__bio-text {
+  max-height: 155px; /* 5 linhas de --fs-body × --lh-body */
+  overflow: hidden;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+}
+
+/* Dica "OK · Ler biografia completa": só com texto cortado e com foco */
+.person__bio-more {
+  display: none;
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--color-brand);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.person__bio.has-more .person__bio-more {
+  display: block;
+}
+
+.person__bio.has-more.is-focused .person__bio-more {
+  opacity: 1;
+}
+
+.person__empty {
+  padding: 0 var(--safe-x);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+/* Player — quadro de informações de reprodução (D-85), como o do Jellyfin */
+.player__info {
+  position: absolute;
+  top: 150px;
+  left: var(--safe-x);
+  width: 760px;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--media-scrim);
+  color: var(--media-text-primary);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.player__info.is-open {
+  opacity: 1;
+}
+
+.player__info-head {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+}
+
+.player__info-head:first-child {
+  margin-top: 0;
+}
+
+.player__info-row {
+  display: flex;
+  font-size: var(--fs-badge);
+  line-height: 1.7;
+}
+
+.player__info-label {
+  flex-shrink: 0;
+  width: 190px;
+  padding-left: var(--space-4);
+  color: var(--media-text-secondary);
+}
+
+.player__info-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Buscar — teclado à esquerda, resultados à direita (§10.4, D-86)
+   ========================================================================== */
+/* ==========================================================================
+   Buscar (redesenho 8D): teclado + buscas recentes à esquerda; à direita uma
+   coluna que rola (App.Scroller) com destaque da busca, filtros, "Melhor
+   resultado" e filas. A coluna começa 72px antes do conteúdo para caber a
+   escala + anel + sombra do card focado (antes o 1º card era cortado).
+   ========================================================================== */
+.search {
+  background: var(--bg-app);
+}
+
+.search__left {
+  position: absolute;
+  top: 0;
+  left: var(--safe-x);
+  width: 800px;
+  padding-top: 128px; /* abaixo da pílula "Buscar" do menu recolhido */
+}
+
+.search__history {
+  margin-top: var(--space-6);
+}
+
+.search__label {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.search__label .icon {
+  margin-right: var(--space-2);
+}
+
+.search__label--right {
+  margin-top: var(--space-2);
+}
+
+.search__chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.search__chips .chip {
+  margin: 0 var(--space-3) var(--space-3) 0;
+}
+
+/* Chip: botão secundário mais baixo (filtros, histórico, gêneros) */
+.chip {
+  height: 56px;
+  padding: 0 var(--space-5);
+  font-size: var(--fs-meta);
+}
+
+.chip.btn--icon {
+  width: 56px;
+  padding: 0;
+}
+
+.chip__count {
+  margin-left: var(--space-2);
+  font-weight: var(--fw-bold);
+  opacity: 0.6;
+}
+
+/* Coluna da direita */
+.search__right {
+  position: absolute;
+  top: 0;
+  left: 840px; /* começa antes do conteúdo: folga para escala + anel + sombra */
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+.search__content.scroller {
+  position: relative;
+  width: auto;
+  padding: 128px var(--safe-x) 160px var(--safe-x); /* conteúdo em x = 912 */
+}
+
+.search__head {
+  margin-bottom: var(--space-5);
+}
+
+.search__eyebrow {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.search__heading {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-hero);
+  color: var(--text-primary);
+}
+
+.search__summary {
+  margin-top: var(--space-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+.search__filters {
+  margin-bottom: var(--space-6);
+}
+
+.search__none {
+  margin-top: 0;
+}
+
+.search__content .row {
+  margin-bottom: var(--space-7);
+}
+
+.search__content .card {
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+}
+
+.search__content .card.is-past {
+  opacity: 0;
+}
+
+/* "Melhor resultado": card largo sobre a arte (superfície de mídia) */
+.search-hit {
+  width: 912px;
+  height: 300px;
+  margin-bottom: var(--space-7);
+  border-radius: var(--radius-editorial);
+}
+
+.search-hit.focusable.is-focused {
+  transform: translate3d(0, 0, 0) scale(var(--focus-scale-wide));
+}
+
+/* Anel afastado do card: sobre arte escura o anel colado sumia no tema claro */
+.search-hit.focusable::after {
+  top: -8px;
+  right: -8px;
+  bottom: -8px;
+  left: -8px;
+  border-radius: calc(var(--radius-editorial) + 8px);
+}
+
+.search-hit__hint {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  display: flex;
+  align-items: center;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--media-text-primary);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.search-hit.is-focused .search-hit__hint {
+  opacity: 1;
+}
+
+.search-hit__hint > span {
+  margin-right: var(--space-2);
+}
+
+.search-hit__hint > span:last-child {
+  margin-right: 0;
+}
+
+.search-hit__key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--media-chip-bg);
+  font-weight: var(--fw-bold);
+}
+
+.search-hit__hint > span.search-hit__key:not(:first-child) {
+  margin-left: var(--space-4);
+}
+
+.search-hit__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--media-base);
+}
+
+.search-hit__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.search-hit__img.is-loaded {
+  opacity: 1;
+}
+
+.search-hit__shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--media-overlay-left);
+}
+
+.search-hit__body {
+  position: absolute;
+  left: 40px;
+  bottom: 32px;
+  width: 540px;
+}
+
+.search-hit__eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--media-text-secondary);
+}
+
+.search-hit__eyebrow b {
+  color: var(--color-brand);
+}
+
+.search-hit__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--fs-page);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-page);
+  text-transform: uppercase;
+  color: var(--media-text-primary);
+}
+
+.search-hit__title.has-logo {
+  overflow: visible;
+}
+
+.search-hit__title .title-logo {
+  max-width: 380px;
+  max-height: 104px;
+}
+
+.search-hit__title .title-logo-skeleton {
+  width: 320px;
+  height: 96px;
+}
+
+.search-hit__meta {
+  margin-top: var(--space-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-semibold);
+  color: var(--media-text-secondary);
+}
+
+.search-hit__overview {
+  margin-top: var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-body);
+  color: var(--media-text-secondary);
+}
+
+/* Carregando (skeleton) e vazio */
+.search__skeleton .skeleton--title {
+  margin-bottom: var(--space-6);
+}
+
+.search__skeleton-hit {
+  width: 912px;
+  height: 300px;
+  margin-bottom: var(--space-7);
+  border-radius: var(--radius-editorial);
+}
+
+.search__skeleton-label {
+  width: 260px;
+  margin-bottom: 20px;
+}
+
+.search__empty {
+  padding-top: var(--space-8);
+}
+
+.search__empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  margin-bottom: var(--space-5);
+  border-radius: 50%;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.search__empty .search__heading {
+  white-space: normal;
+  font-size: var(--fs-page);
+}
+
+/* Design System: espécimes estáticos dos componentes da rodada de 30/11 */
+.ds-player .player__info {
+  position: relative;
+  top: auto;
+  left: auto;
+}
+
+.person__top.ds-person {
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.js-ds-mediainfo .mediainfo {
+  margin: 0;
+  width: 1288px;
+}
+
+/* Fase 8A — servidores salvos e nome do servidor em Perfis */
+.server__section {
+  margin: var(--space-5) 0 var(--space-4);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.server-item.is-active > .icon:first-child {
+  color: var(--color-success);
+}
+
+.server-item .settings-item__value {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profiles__server {
+  min-height: 28px;
+  margin: -56px 0 56px;
+  font-size: var(--fs-meta);
+  color: var(--text-secondary);
+}
+
+/* Design System · Acesso (8A) */
+.ds-login {
+  display: inline-block;
+}
+
+.ds-access-server {
+  width: 760px;
+  padding-top: var(--space-6);
+}
+
+/* Design System · Organização (8B) */
+.ds-choice {
+  display: inline-block;
+}
+
+.ds-org .dview__overview {
+  margin-top: var(--space-5);
+}
+
+/* Design System · Tela de descanso (8E): 1920×1080 a 50% */
+.ds-rest {
+  width: 960px;
+  height: 540px;
+  border-radius: var(--radius-editorial);
+}
+
+.ds-rest__frame {
+  position: relative;
+  width: 960px;
+  height: 540px;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--media-base);
+}
+
+.ds-rest__scale {
+  width: 1920px;
+  height: 1080px;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+.ds-rest .screensaver {
+  z-index: auto;
+}
+
+.ds-rest__side {
+  display: flex;
+  align-items: flex-end;
+  height: 540px;
+}
+
+.ds-rest__settings {
+  width: 960px;
+}
+
+/* Amostra do cartão "Reprodução encerrada" (D-151) fora do Player */
+.ds-sleep {
+  display: inline-block;
+}
+
+.ds-sleep .player__sleep {
+  position: relative;
+  top: auto;
+  left: auto;
+  margin-left: 0;
+}
+
+/* Design System · Descoberta (8D) */
+.ds-logo-demo {
+  display: inline-block;
+  min-width: 720px;
+  color: var(--media-text-primary);
+}
+
+/* Design System · Player avançado (8C): amostras estáticas fora do Player */
+.ds-adv-scrub {
+  padding-top: var(--space-2);
+}
+
+.ds-adv .player__preview {
+  position: relative;
+  bottom: auto;
+  margin-bottom: var(--space-4);
+}
+
+.ds-adv-scenes {
+  overflow: hidden;
+}
+
+.ds-player .player__panel {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+
+.ds-adv-panel {
+  display: inline-block;
+  border-radius: var(--radius-panel);
+}

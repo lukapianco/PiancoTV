@@ -1,0 +1,119 @@
+/* ==========================================================================
+   reset.css — Reset mínimo compatível com Chromium 56 (Tizen 4.0)
+   Sem Grid, sem gap, sem backdrop-filter, sem seletores modernos.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Nada de rolagem nativa: tudo é movido via transform */
+}
+
+body {
+  background: var(--letterbox); /* Faixas fora do palco no desktop */
+  font-family: var(--font-family);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, ul, ol, li, figure, blockquote, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+}
+
+img {
+  border: 0;
+  -webkit-user-drag: none;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Nunca exibir o contorno nativo: o foco é visual via .is-focused */
+*:focus {
+  outline: none;
+}
+
+/* Palco 1920x1080 — escalado por app.js no desktop */
+#app-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transform-origin: 0 0;
+  contain: layout style;
+}
+
+#screen-root,
+#sidebar-root,
+#overlay-root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* Raízes de overlay não bloqueiam nada quando vazias */
+#sidebar-root,
+#overlay-root {
+  pointer-events: none;
+}
+
+#sidebar-root > *,
+#overlay-root > * {
+  pointer-events: auto;
+}

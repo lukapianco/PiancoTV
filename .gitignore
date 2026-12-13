@@ -1,0 +1,5 @@
+# Saída gerada da TV (node tools/build-tv.js)
+build/
+
+# Chave do TMDB do dono — nunca versionar
+js/secrets.js
